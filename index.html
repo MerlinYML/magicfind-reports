@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MagicFind · AI + 游戏研究报告集</title>
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ink-soft:#413b33;
+    --ink-faint:#6b6459;
+    --paper:#f4efe6;
+    --paper-card:#fbf8f1;
+    --line:#ddd2bf;
+    --line-soft:#e8dfd0;
+    --blue:#2c4a6b;         /* 行业报告墨蓝 */
+    --blue-soft:#4a6b8a;
+    --blue-pale:#eaf0f6;
+    --red:#8c2f2f;          /* 产品评估朱红 */
+    --red-soft:#b5514f;
+    --red-pale:#f7ecec;
+    --gold:#a9812f;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --serif:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px 100px;}
+
+  /* ---------- 封面 ---------- */
+  .cover{padding:92px 0 46px;border-bottom:3px double var(--line);position:relative;}
+  .cover .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;}
+  .cover h1{font-family:var(--serif);font-size:50px;line-height:1.2;font-weight:800;letter-spacing:.01em;margin-bottom:14px;}
+  .cover h1 .a{color:var(--blue);}
+  .cover h1 .b{color:var(--red);}
+  .cover .sub{font-family:var(--serif);font-size:19px;color:var(--ink-soft);font-weight:500;max-width:680px;margin-bottom:32px;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;color:var(--ink-faint);font-family:var(--mono);padding-top:22px;border-top:1px solid var(--line-soft);}
+  .meta-row b{color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- 区块标题 ---------- */
+  .band{margin:52px 0 20px;display:flex;align-items:baseline;gap:14px;}
+  .band .idx{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase;}
+  .band h2{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--ink);}
+  .band .line{flex:1;height:1px;background:var(--line);}
+
+  /* ---------- 通用卡片 ---------- */
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--paper-card);border:1px solid var(--line);
+    border-radius:8px;position:relative;overflow:hidden;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);}
+  .card .ribbon{height:6px;width:100%;}
+  .card .body{padding:30px 34px 28px;}
+  .card .tagrow{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+  .card .kind{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:3px;font-weight:600;}
+  .card .ver{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.1em;}
+  .card h3{font-family:var(--serif);font-weight:800;line-height:1.25;margin-bottom:10px;letter-spacing:.01em;}
+  .card .desc{font-size:14.5px;color:var(--ink-soft);line-height:1.75;margin-bottom:18px;}
+  .card .metas{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);padding-top:14px;border-top:1px dashed var(--line);}
+  .card .go{position:absolute;right:28px;bottom:24px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;display:flex;align-items:center;gap:6px;font-weight:600;transition:gap .2s;}
+  .card:hover .go{gap:12px;}
+
+  /* ---------- 顶部：行业报告（放大） ---------- */
+  .hero.card .ribbon{background:linear-gradient(90deg,var(--blue),var(--blue-soft));}
+  .hero.card{border-color:#c9d5e2;}
+  .hero.card:hover{border-color:var(--blue);box-shadow:0 20px 50px -30px rgba(44,74,107,.7);}
+  .hero .body{padding:40px 46px 38px;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;}
+  .hero .left{min-width:0;}
+  .hero .kind{background:var(--blue-pale);color:var(--blue);}
+  .hero h3{font-size:33px;color:var(--ink);}
+  .hero h3 em{color:var(--blue);font-style:normal;}
+  .hero .desc{font-size:15.5px;max-width:600px;}
+  .hero .go{position:static;color:var(--blue);margin-top:6px;}
+  .hero .big-mark{
+    font-family:var(--serif);font-weight:800;font-size:74px;line-height:1;
+    color:var(--blue);opacity:.16;white-space:nowrap;align-self:center;
+  }
+  .hero .metas{grid-column:1 / -1;}
+
+  /* ---------- 下方：两个产品报告并排 ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;}
+  .prod.card .ribbon{background:linear-gradient(90deg,var(--red),var(--red-soft));}
+  .prod.card{border-color:#e2cccc;}
+  .prod.card:hover{border-color:var(--red);box-shadow:0 18px 44px -28px rgba(140,47,47,.7);}
+  .prod .kind{background:var(--red-pale);color:var(--red);}
+  .prod h3{font-size:23px;color:var(--ink);}
+  .prod h3 em{color:var(--red);font-style:normal;}
+  .prod .body{padding-bottom:64px;}
+  .prod .go{color:var(--red);}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:64px;padding-top:26px;border-top:3px double var(--line);font-size:12.5px;color:var(--ink-faint);font-family:var(--mono);line-height:2;}
+  footer .tag{display:inline-block;background:#efe8d8;color:var(--ink-soft);font-size:11.5px;padding:2px 9px;border-radius:3px;margin:0 4px 4px 0;}
+  footer .gold{color:var(--gold);margin-top:10px;}
+
+  @media(max-width:760px){
+    .wrap{padding:0 18px 70px;}
+    .cover h1{font-size:34px;}
+    .hero .body{grid-template-columns:1fr;padding:30px 26px;}
+    .hero .big-mark{display:none;}
+    .hero h3{font-size:26px;}
+    .duo{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 封面 ================= -->
+  <header class="cover">
+    <div class="kicker">Magic Find · AI + Gaming Research Collection</div>
+    <h1>AI + 游戏<span class="a">行业研究</span>与<span class="b">产品评估</span>报告集</h1>
+    <div class="sub">一个供给侧视角的研究合集：从「行业品类地图」到「单品价值判断」——先看清 AI 在哪里带来真突破，再拆解具体产品的乐趣内核与护城河。</div>
+    <div class="meta-row">
+      <span><b>出品</b>　Magic Find</span>
+      <span><b>受众</b>　基金合伙人（GP）</span>
+      <span><b>范围</b>　供给侧 · 玩法端 → 团队端</span>
+      <span><b>更新</b>　2026-07</span>
+    </div>
+  </header>
+
+  <!-- ================= 上方：行业报告（放大） ================= -->
+  <div class="band">
+    <span class="idx">01 / Industry</span>
+    <h2>行业研究</h2>
+    <span class="line"></span>
+  </div>
+
+  <a class="hero card" href="industry-report.html">
+    <div class="ribbon"></div>
+    <div class="body">
+      <div class="left">
+        <div class="tagrow">
+          <span class="kind">Industry Research</span>
+          <span class="ver">v5 · 精炼版</span>
+        </div>
+        <h3>AI 游戏<em>行业调研报告</em></h3>
+        <div class="desc">沿一条「产能侧 ↔ 玩法侧」的谱系，把 45 个子品类过一遍，判断 AI 在哪里只是套壳、在哪里带来真突破；再推演各赛道终局、刻画理想团队画像，最后立起未来五年的拐点信号。四部分构成一条从玩法端到团队端的供给侧闭环。</div>
+        <span class="go">进入行业报告 &rarr;</span>
+      </div>
+      <div class="big-mark">01</div>
+      <div class="metas">
+        <span>2×2 矩阵 + 三个筛子</span>
+        <span>终局体验 + 产品矩阵</span>
+        <span>理想团队画像</span>
+        <span>五年拐点信号</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- ================= 下方：两个产品报告并排 ================= -->
+  <div class="band">
+    <span class="idx">02 / Products</span>
+    <h2>单品评估</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="duo">
+
+    <a class="prod card" href="xingye-report.html">
+      <div class="ribbon"></div>
+      <div class="body">
+        <div class="tagrow">
+          <span class="kind">Product Assessment</span>
+          <span class="ver">类 2 · AI 陪伴</span>
+        </div>
+        <h3>星野<em>（Xingye）</em>产品评估报告</h3>
+        <div class="desc">真需求验证最扎实、用户情感绑定最强的国产 AI 陪伴头部产品。核心是让 OC（原创角色）第一次"活"过来；终局是 AI 驱动的角色直播平台。内含 726 条玩家评论语义分析作为可跳转附件。</div>
+        <div class="metas">
+          <span>MiniMax · Talkie</span>
+          <span>OC 文化 · UGC 平台</span>
+        </div>
+      </div>
+      <span class="go">查看报告 &rarr;</span>
+    </a>
+
+    <a class="prod card" href="chongzhen-report.html">
+      <div class="ribbon"></div>
+      <div class="body">
+        <div class="tagrow">
+          <span class="kind">Product Assessment</span>
+          <span class="ver">AI 原生策略</span>
+        </div>
+        <h3>《历史模拟器：<em>崇祯</em>》产品评估报告</h3>
+        <div class="desc">一款披着大战略外衣的「AI 驱动跑团游戏」。它证明了 AI 能把策略输入从"点按钮"升级为"写诏书"，也暴露了用 LLM 替代逻辑汤的最深陷阱。方向成立、执行未到位——值得观察的赛道样本。</div>
+        <div class="metas">
+          <span>GSG · AI 推演</span>
+          <span>Steam · 好评率 52.9%</span>
+        </div>
+      </div>
+      <span class="go">查看报告 &rarr;</span>
+    </a>
+
+  </div>
+
+  <footer>
+    <div>Magic Find · AI + 游戏研究报告集</div>
+    <div>供给侧闭环研究 · 行业地图（墨蓝）× 单品评估（朱红）· 统一「纸本墨色」设计语言</div>
+    <div style="margin-top:10px;">
+      <span class="tag">行业调研</span><span class="tag">品类地图</span><span class="tag">星野 · AI 陪伴</span><span class="tag">崇祯 · AI 策略</span><span class="tag">供内部投资决策参考</span>
+    </div>
+    <div class="gold">供内部投资决策参考 · 评估范围仅限供给侧</div>
+  </footer>
+
+</div>
+</body>
+</html>

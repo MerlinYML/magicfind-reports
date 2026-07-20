@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 游戏行业调研报告 · v5</title>
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ink-soft:#413b33;
+    --ink-faint:#6b6459;
+    --paper:#f4efe6;
+    --paper-card:#fbf8f1;
+    --line:#ddd2bf;
+    --line-soft:#e8dfd0;
+    --accent:#2c4a6b;        /* 行业报告墨蓝（区别于崇祯朱红，同一设计语言） */
+    --accent-soft:#4a6b8a;
+    --accent-pale:#eaf0f6;
+    --gold:#a9812f;
+    --ink-blue:#2f4858;
+    --hl-bg:#eef3f8;
+    --hl-border:#7a9bb8;
+    --pos:#3f6b45;
+    --neg:#a33a3a;
+    --neu:#8a7a55;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --serif:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  /* ---------- 封面 ---------- */
+  .cover{
+    padding:88px 0 52px;
+    border-bottom:3px double var(--line);
+    position:relative;
+  }
+  .cover .kicker{
+    font-family:var(--mono);
+    font-size:12.5px;letter-spacing:.32em;
+    color:var(--accent);text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .cover h1{
+    font-family:var(--serif);
+    font-size:46px;line-height:1.25;font-weight:800;
+    letter-spacing:.01em;
+    margin-bottom:10px;
+  }
+  .cover h1 .q{color:var(--accent);}
+  .cover .sub{
+    font-family:var(--serif);
+    font-size:19px;color:var(--ink-soft);font-weight:500;
+    margin-bottom:34px;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-size:13px;color:var(--ink-faint);
+    font-family:var(--mono);
+    padding-top:22px;border-top:1px solid var(--line-soft);
+  }
+  .meta-row b{color:var(--ink-soft);font-weight:600;}
+  .audience-tag{
+    display:inline-block;margin-top:26px;
+    background:var(--ink);color:var(--paper-card);
+    font-size:12.5px;letter-spacing:.14em;
+    padding:7px 16px;border-radius:2px;
+    font-family:var(--mono);
+  }
+
+  /* ---------- 顶部核心判断 ---------- */
+  .verdict{
+    margin:44px 0 10px;
+    background:linear-gradient(180deg,#fbf8f1,#f0f4f8);
+    border:1px solid var(--line);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    padding:32px 34px;
+    box-shadow:0 1px 0 #fff inset,0 8px 26px -20px rgba(30,50,80,.5);
+  }
+  .verdict .vh{
+    font-family:var(--mono);font-size:12px;letter-spacing:.24em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:16px;
+  }
+  .verdict .vmain{
+    font-family:var(--serif);
+    font-size:21px;line-height:1.6;font-weight:700;
+    color:var(--ink);margin-bottom:18px;
+  }
+  .verdict .vmain em{color:var(--accent);font-style:normal;}
+  .verdict p{font-size:15.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .verdict p:last-child{margin-bottom:0;}
+  .scorebar{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;
+    padding-top:22px;border-top:1px dashed var(--line);
+  }
+  .score{
+    flex:1 1 180px;background:var(--paper-card);
+    border:1px solid var(--line-soft);border-radius:4px;
+    padding:13px 15px;
+  }
+  .score .k{font-size:12px;color:var(--ink-faint);letter-spacing:.06em;margin-bottom:7px;}
+  .score .v{font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;}
+
+  /* ---------- 导航 ---------- */
+  nav.toc{
+    margin:40px 0 8px;
+    background:var(--paper-card);
+    border:1px solid var(--line-soft);border-radius:4px;
+    padding:20px 24px;
+  }
+  nav.toc .tt{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--ink-faint);margin-bottom:14px;text-transform:uppercase;}
+  nav.toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 30px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;}
+  nav.toc a{
+    display:block;padding:6px 0;color:var(--ink-soft);
+    text-decoration:none;font-size:14.5px;
+    border-bottom:1px solid transparent;transition:.15s;
+  }
+  nav.toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-family:var(--mono);font-size:11px;color:var(--accent);
+    margin-right:11px;
+  }
+  nav.toc a:hover{color:var(--accent);border-bottom-color:var(--line);}
+
+  /* ---------- 章节 ---------- */
+  section{padding-top:56px;}
+  .sec-head{margin-bottom:22px;}
+  .sec-head .idx{
+    font-family:var(--mono);font-size:12px;letter-spacing:.2em;
+    color:var(--accent);display:block;margin-bottom:8px;
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-size:29px;font-weight:800;
+    line-height:1.3;letter-spacing:.01em;
+    padding-bottom:14px;border-bottom:2px solid var(--ink);
+    display:inline-block;
+  }
+  h3.sub{
+    font-family:var(--serif);font-size:19px;font-weight:700;
+    margin:34px 0 4px;color:var(--ink);
+    display:flex;align-items:baseline;gap:10px;
+  }
+  h3.sub .en{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em;font-weight:400;}
+  h4.minor{
+    font-family:var(--serif);font-size:16px;font-weight:700;
+    margin:24px 0 6px;color:var(--accent);
+    display:flex;align-items:baseline;gap:8px;
+  }
+  h4.minor::before{content:"";width:14px;height:2px;background:var(--accent);display:inline-block;transform:translateY(-4px);}
+  h5.grp{
+    font-family:var(--serif);font-size:15px;font-weight:700;
+    margin:20px 0 4px;color:var(--ink);
+  }
+  p{margin:14px 0;color:var(--ink-soft);}
+  p strong{color:var(--ink);font-weight:600;}
+  .lead{font-size:17px;color:var(--ink);}
+  ul,ol{margin:12px 0 12px 22px;color:var(--ink-soft);}
+  li{margin:6px 0;}
+  li strong{color:var(--ink);}
+  a.gl{color:var(--accent-soft);text-decoration:none;border-bottom:1px dotted var(--accent-soft);}
+  a.gl:hover{color:var(--accent);}
+
+  /* ---------- 模块结论条 ---------- */
+  .takeaway{
+    margin:20px 0 6px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-top:3px solid var(--accent);
+    border-radius:4px;padding:20px 24px;
+    box-shadow:0 6px 20px -18px rgba(30,50,80,.6);
+  }
+  .takeaway .tl{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .takeaway .tl::before{content:"";width:16px;height:2px;background:var(--accent);display:inline-block;}
+  .takeaway p{font-family:var(--serif);font-size:17.5px;line-height:1.7;color:var(--ink);margin:0;font-weight:600;}
+  .takeaway p em{color:var(--accent);font-style:normal;}
+
+  /* ---------- 洞察框 ---------- */
+  .insight{
+    margin:22px 0;
+    background:linear-gradient(180deg,#fbfaf5,#f4f6f9);
+    border:1px solid var(--hl-border);
+    border-left:4px solid var(--gold);
+    border-radius:5px;padding:22px 26px 22px 24px;
+    position:relative;
+  }
+  .insight::after{
+    content:"深一层";
+    position:absolute;top:-11px;left:20px;
+    background:var(--gold);color:#fff;
+    font-size:10.5px;letter-spacing:.18em;
+    font-family:var(--mono);padding:3px 11px;border-radius:2px;
+  }
+  .insight p{color:var(--ink);margin:11px 0;}
+  .insight p:first-child{margin-top:6px;}
+  .insight p:last-child{margin-bottom:0;}
+  .insight strong{color:var(--accent);}
+  .insight.key{
+    background:linear-gradient(180deg,#eef3f8,#e3ecf4);
+    border-color:var(--accent);
+    border-left-color:var(--accent);
+    box-shadow:0 10px 30px -22px rgba(44,74,107,.8);
+  }
+  .insight.key::after{content:"关键洞察";background:var(--accent);}
+
+  /* ---------- 案例框 ---------- */
+  .case{
+    margin:20px 0;background:var(--paper-card);
+    border:1px dashed var(--line);border-radius:4px;
+    padding:18px 22px;font-size:14.5px;
+  }
+  .case .ct{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:10px;text-transform:uppercase;}
+  .case p{margin:8px 0;color:var(--ink-soft);font-size:14.5px;}
+
+  /* ---------- 说明/免责 ---------- */
+  .note{
+    margin:18px 0;padding:14px 20px;
+    border-left:3px solid var(--line);
+    background:#fbf9f4;color:var(--ink-faint);
+    font-size:14px;border-radius:0 4px 4px 0;
+  }
+  .note strong{color:var(--ink-soft);}
+
+  /* ---------- 对比表 ---------- */
+  .cmp{margin:22px 0;border:1px solid var(--line);border-radius:5px;overflow:hidden;font-size:14.5px;}
+  .cmp table{width:100%;border-collapse:collapse;}
+  .cmp th,.cmp td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft);}
+  .cmp thead th{background:var(--ink);color:var(--paper-card);font-size:13px;letter-spacing:.06em;font-weight:600;}
+  .cmp thead th:first-child{background:#2a2622;}
+  .cmp tbody th{background:#f1eadd;font-family:var(--serif);font-weight:700;color:var(--ink);width:20%;}
+  .cmp td.pos{color:var(--pos);font-weight:600;}
+  .cmp td.neg{color:var(--neg);font-weight:600;}
+  .cmp td.neu{color:var(--neu);font-weight:600;}
+  .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:none;}
+  .cmp td small{color:var(--ink-faint);display:block;margin-top:3px;}
+
+  /* ---------- 2×2 矩阵组件 ---------- */
+  .matrix{
+    margin:30px 0 20px;background:var(--paper-card);
+    border:1px solid var(--line);border-radius:6px;
+    padding:28px 26px 22px;
+    box-shadow:0 8px 24px -20px rgba(30,50,80,.5);
+  }
+  .matrix .mx-title{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    color:var(--ink-faint);text-transform:uppercase;margin-bottom:22px;
+    display:flex;justify-content:space-between;
+  }
+  .matrix .mx-title span:last-child{color:var(--accent);}
+  .mx-grid{
+    position:relative;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    margin:0 0 6px 46px;
+  }
+  .mx-cell{
+    border:1px solid var(--line);border-radius:5px;
+    padding:15px 16px;min-height:150px;background:var(--paper);
+  }
+  .mx-cell.blank{background:repeating-linear-gradient(45deg,#f6f2ea,#f6f2ea 10px,#efe9dd 10px,#efe9dd 20px);border-style:dashed;}
+  .mx-cell.hot{border-color:var(--accent);border-width:2px;background:var(--accent-pale);}
+  .mx-cell .qh{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px;}
+  .mx-cell .qt{font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;}
+  .mx-cell p{font-size:12.8px;line-height:1.65;margin:4px 0;color:var(--ink-soft);}
+  .mx-cell .grp-t{font-weight:700;color:var(--ink);font-size:12.8px;}
+  .mx-axis-y{
+    position:absolute;left:-46px;top:0;bottom:0;width:34px;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-faint);
+  }
+  .mx-axis-y span{writing-mode:vertical-rl;transform:rotate(180deg);}
+  .mx-axis-y .up{color:var(--accent);}
+  .mx-axis-x{
+    margin:10px 0 0 46px;display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-faint);
+    padding-top:10px;border-top:1px dashed var(--line-soft);
+  }
+  .mx-axis-x .right{color:var(--accent);}
+
+  /* ---------- 团队案例卡 ---------- */
+  .teamcard{
+    margin:24px 0;background:#fff;
+    border:1px solid var(--line);border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 6px 22px -18px rgba(30,50,80,.5);
+  }
+  .teamcard .tc-head{
+    background:linear-gradient(180deg,#f0f4f8,#e6edf4);
+    border-bottom:1px solid var(--line);
+    padding:16px 22px;
+  }
+  .teamcard .tc-no{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;}
+  .teamcard .tc-name{font-family:var(--serif);font-size:19px;font-weight:800;color:var(--ink);margin-top:4px;}
+  .teamcard .tc-gene{display:inline-block;margin-top:8px;background:var(--ink);color:var(--paper-card);font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:3px 11px;border-radius:2px;}
+  .teamcard .tc-body{padding:6px 22px 18px;}
+  .teamcard .tc-row{padding:13px 0;border-bottom:1px solid var(--line-soft);}
+  .teamcard .tc-row:last-child{border-bottom:none;}
+  .teamcard .tc-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+  .teamcard .tc-row p{margin:6px 0;font-size:14.5px;}
+  .teamcard .tc-row.think{background:var(--accent-pale);margin:8px -22px 0;padding:14px 22px;border-radius:0;}
+  .teamcard .tc-row.think .tc-k{color:var(--accent);}
+  .teamcard .tc-row.think p strong{color:var(--accent);}
+
+  /* ---------- 拐点信号 ---------- */
+  .flag{
+    margin:22px 0;background:var(--paper-card);
+    border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:5px;padding:20px 24px;
+  }
+  .flag.risk{border-left-color:var(--neg);}
+  .flag .fh{
+    font-family:var(--serif);font-size:17px;font-weight:800;color:var(--ink);
+    margin-bottom:12px;display:flex;align-items:baseline;gap:10px;
+  }
+  .flag .fno{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);background:var(--accent-pale);padding:3px 9px;border-radius:2px;white-space:nowrap;}
+  .flag.risk .fno{color:var(--neg);background:#f6eaea;}
+  .flag .sig{font-size:14.5px;margin:8px 0;}
+  .flag .sig b{color:var(--accent);}
+  .flag.risk .sig b{color:var(--neg);}
+  .flag .why{font-size:14.5px;margin:8px 0;color:var(--ink-soft);}
+  .flag .why b{color:var(--ink);}
+
+  /* ---------- 折叠附录 ---------- */
+  details.appx{margin:18px 0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper-card);}
+  details.appx summary{
+    cursor:pointer;padding:16px 22px;font-family:var(--serif);
+    font-weight:700;font-size:16px;color:var(--ink);
+    background:#f0ede4;list-style:none;display:flex;align-items:center;gap:10px;
+  }
+  details.appx summary::-webkit-details-marker{display:none;}
+  details.appx summary::before{content:"▸";color:var(--accent);transition:.2s;font-size:13px;}
+  details.appx[open] summary::before{transform:rotate(90deg);}
+  details.appx .appx-body{padding:16px 24px 22px;font-size:14px;}
+  details.appx .appx-body p{font-size:13.5px;margin:8px 0;color:var(--ink-soft);}
+
+  /* ---------- 分隔 & 页脚 ---------- */
+  .divider{margin:60px 0 0;text-align:center;color:var(--gold);font-size:15px;letter-spacing:1em;}
+  footer{margin-top:70px;padding-top:26px;border-top:3px double var(--line);font-size:12.5px;color:var(--ink-faint);font-family:var(--mono);line-height:2;}
+  .tag{display:inline-block;background:#efe8d8;color:var(--ink-soft);font-size:11.5px;padding:2px 9px;border-radius:3px;margin:0 4px 4px 0;font-family:var(--mono);}
+
+  @media(max-width:640px){
+    .wrap{padding:0 18px 80px;}
+    .cover h1{font-size:33px;}
+    nav.toc ol{grid-template-columns:1fr;}
+    .cmp{font-size:13px;}
+    .cmp th,.cmp td{padding:10px;}
+    .mx-grid{grid-template-columns:1fr;margin-left:0;}
+    .mx-axis-y{display:none;}
+    .mx-axis-x{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 封面 ================= -->
+  <header class="cover">
+    <div class="kicker">Industry Research · Internal Investment Memo</div>
+    <h1>AI 游戏行业<span class="q">调研报告</span></h1>
+    <div class="sub">供给侧视角的闭环分析 —— 从「玩法端」到「团队端」</div>
+    <div class="meta-row">
+      <span><b>版本</b>　v5</span>
+      <span><b>日期</b>　2026-07-21</span>
+      <span><b>范围</b>　供给侧玩法品类 · 终局体验 · 团队画像 · 拐点信号</span>
+      <span><b>受众</b>　基金合伙人（GP）</span>
+    </div>
+    <div class="audience-tag">FOR GENERAL PARTNER · 行业研究阶段</div>
+  </header>
+
+  <!-- ================= 核心判断 ================= -->
+  <div class="verdict">
+    <div class="vh">Executive Summary · 核心判断</div>
+    <p class="vmain">这是一份纯粹的<em>供给侧</em>报告：回答 AI 如何重塑游戏的供给端。全文四部分构成一条从「玩法端」到「团队端」的闭环——先沿一条<em>产能侧 ↔ 玩法侧</em>的谱系把所有玩法过一遍，再推演各赛道的终局形态，接着刻画能守住乐趣底线的团队，最后立起未来五年的拐点信号。</p>
+    <p>贯穿全篇的主轴是：AI 带来的最大变化是<strong>平权</strong>，它对所有团队一视同仁。因此在一个平权的世界里，<strong>模型不是护城河，人才是</strong>——能穿越模型迭代的，全都不是「AI 本身」，而是 AI 之上的东西：对互动娱乐的深刻理解、垂直品类的风格化审美、以及不可复制的玩家数据飞轮。</p>
+    <div class="scorebar">
+      <div class="score"><div class="k">第一部分</div><div class="v">品类受 AI 影响的分类<br><small style="color:var(--ink-faint);font-weight:400;">2×2 矩阵 + 三个筛子</small></div></div>
+      <div class="score"><div class="k">第二部分</div><div class="v">AI 时代的终局体验<br><small style="color:var(--ink-faint);font-weight:400;">皇冠明珠 + 产品矩阵</small></div></div>
+      <div class="score"><div class="k">第三部分</div><div class="v">理想团队画像<br><small style="color:var(--ink-faint);font-weight:400;">找下一个米哈游</small></div></div>
+      <div class="score"><div class="k">第四部分</div><div class="v">五年拐点信号<br><small style="color:var(--ink-faint);font-weight:400;">判断有效期的变量</small></div></div>
+    </div>
+    <div style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);">
+      <div class="vh" style="margin-bottom:10px;">边界声明 · 本报告刻意不谈什么</div>
+      <p style="font-size:14px;margin-bottom:8px;"><strong>需求侧与用户代际变化</strong> —— 本报告只看供给，用户接受度如何演变留待后续专题。</p>
+      <p style="font-size:14px;margin-bottom:8px;"><strong>流量分发与获客</strong> —— 另一个维度，纳入会撑散结构。</p>
+      <p style="font-size:14px;margin-bottom:8px;"><strong>商业化与单位经济</strong> —— 已在崇祯专项报告中论述，此处不重复。</p>
+      <p style="font-size:14px;margin-bottom:0;"><strong>审美的识别与度量</strong> —— 重要到需单开专题，不塞进这份品类报告。</p>
+    </div>
+  </div>
+
+  <!-- ================= 导航 ================= -->
+  <nav class="toc">
+    <div class="tt">Contents · 目录</div>
+    <ol>
+      <li><a href="#s1">第一部分 · 品类受 AI 影响的分类</a></li>
+      <li><a href="#s2">第二部分 · AI 时代的终局体验</a></li>
+      <li><a href="#s3">第三部分 · 理想团队画像与收束</a></li>
+      <li><a href="#s4">第四部分 · 五年拐点信号</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= 第一部分 ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <span class="idx">01 / CATEGORY IMPACT</span>
+      <h2>第一部分　品类受 AI 影响的分类</h2>
+    </div>
+
+    <div class="takeaway">
+      <div class="tl">本部分核心</div>
+      <p>把 45 个子品类沿一条<em>产能侧 ↔ 玩法侧</em>的谱系过一遍，按「是否形成单独 AI+ 赛道」切成两框：多数品类的 AI 影响只落在<em>生产工具侧</em>，少数品类则有望在玩法层面被 AI 升格。</p>
+    </div>
+
+    <h3 class="sub">1.0 五条前置洞察 <span class="en">Key Insights</span></h3>
+    <p>逐品类展开前，先立五条贯穿全篇的判断，它们是所有品类归位的逻辑前提。</p>
+
+    <div class="insight key">
+      <p><strong>一、颠覆头部 3A，等于颠覆整个行业。</strong>动作冒险、类魂、格斗、潜行、FPS、TPS 承载了过去五年几乎所有头部 3A 内容，壁垒是审美品质、关卡工艺、IP 积累与私域工作流认知——非通用 AI 能快速替代。若 AI 有朝一日能快速复刻这些品类，即意味着它已能生成市面上所有已知游戏，届时讨论单一品类的 AI 影响已无意义。对这些品类，关注点是<strong>生产工具的迭代，而非「AI+赛道」</strong>。</p>
+    </div>
+    <div class="insight">
+      <p><strong>二、RPG 是受 AI 影响最强烈的赛道。</strong>JRPG、CRPG、回合制 RPG 本质都源于跑团（D&amp;D）：其一，RPG 极度消耗内容量，主流形态多为俯视角、重文本重对话，对大模型生成友好；其二，大模型的推演能力，恰好放大 RPG「玩家决策引发链式反应」的核心魅力。<strong>产能释放 + 推演适配</strong>，让 RPG 极可能诞生升格体验。</p>
+      <p><strong>三、泛策略类有产能、交互、推演三个升格维度。</strong>传统策略式微的核心是操作复杂、内容门槛高。AI 从三处切入：产能（喂史料无限生成时代切片）、交互（自然语言 + Agent 托管替代多级菜单，创造「统治者」体验）、推演（逻辑推理让涌现体验被极致推演）。三者叠加，有望打开被劝退的大众市场。</p>
+    </div>
+    <div class="insight">
+      <p><strong>四、AI 辅助操作是好的，替代思考是坏的。</strong>大战略、4X 这类长周期系统，AI 解决繁琐操作、战略仍由玩家下达，不剥夺思考乐趣；塔防、自走棋、卡牌构筑这类单局游戏，策略空间本已简化，AI 介入推演甚至算最优解反而破坏乐趣。<strong>AI 该辅助「操作冗余」，不该替代「思考内核」。</strong></p>
+      <p><strong>五、3A 生产工具的壁垒仍在大厂私域知识。</strong>高品质 3A 不可能靠「一句话生成」或小团队做出。能做出产品级 3A 的必是大厂，届时生产力工具的核心壁垒仍来自大厂的认知储备。对 3A 品类，<strong>盯工具而非盯赛道</strong>。</p>
+    </div>
+
+    <h3 class="sub">1.1 分析框架：2×2 矩阵 + 三个筛子 <span class="en">Framework</span></h3>
+    <p>整份报告的骨架是一个 2×2 矩阵：<strong>横轴</strong>为「产能侧 ↔ 玩法侧」（连续，左端 AI 帮开发者把同样的游戏做得更快，右端 AI 本身即玩法）；<strong>纵轴</strong>为研发成本（上 3A、下小成本独立，仅按研发成本计）。坐标轴固定，后续产品与团队 Mapping 复用它。</p>
+    <p>横轴上的定位，靠三个<strong>筛子</strong>判断（categorical 分类工具，非刻度）：</p>
+    <ul>
+      <li><strong>生产力提效</strong> —— AI 在内容生产端发力：(a) 存量管线持续生成；(b) 原生实时生成。</li>
+      <li><strong>交互形式改变</strong> —— 打破可视化界面的交互限制，对应策略/系统向品类。</li>
+      <li><strong>对话即玩法</strong> —— AI 原生，调用大模型最核心能力：自然语言输入 → 输出 → 游戏内行为指令。</li>
+    </ul>
+    <p>据此把 45 个子品类分两框：<strong>1.2 生产提效框</strong>（未形成单独赛道，AI 影响集中在生产工具侧）与 <strong>1.3 赛道追踪框</strong>（有望带来体验升格，值得单独观察）。</p>
+
+    <h3 class="sub">1.2 大部分追踪在生产提效方面 <span class="en">Production-Side</span></h3>
+    <div class="note"><strong>说明：</strong>动作冒险、FPS、TPS 这类头部大品类，并非「不受 AI 影响」，而是——若 AI 真能影响到这些最顶级的内容生产，即意味着 AI 已能取代整个行业几乎所有创意与生产工作者，行业已发生从 0 到 1 的颠覆。到那一步，无需再关注具体玩法赛道，只需持续关注生产工具的迭代。</div>
+    <p>本框品类的乐趣锚点是手眼协调、操作精度、物理判定、视听冲击或单局策略思考，AI 的核心能力要么触不到内核、要么介入反削弱体验，影响集中在<strong>生产力提效</strong>一个筛子。</p>
+
+    <h4 class="minor">动作类（产能提效）</h4>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>为什么不形成单独赛道</th><th>代表性 AI 应用</th></tr></thead>
+      <tbody>
+        <tr><td>动作冒险</td><td>壁垒是审美品质与 IP 工艺，AI 只能生产端提效</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Assassins+Creed+Shadows">刺客信条：影</a>（AI 生成次要角色头模）</td></tr>
+        <tr><td>类魂</td><td>「魂味」由战斗风格与审美定义，吃打磨</td><td>暂无</td></tr>
+        <tr><td>格斗</td><td>战斗手感靠公司专属工具与认知积累</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Street+Flicker">Street Flicker</a>（生成式打造格斗角色）</td></tr>
+        <tr><td>潜行</td><td>逻辑同动作冒险</td><td>暂无</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4 class="minor">射击类（产能提效 + AI 队友陪衬）</h4>
+    <p>AI 在射击类有两种应用：PVP 提供智能 NPC、PVE 作玩家队友——本质是替代人类队友/对手，大模型出现前已成熟，不带来颠覆。</p>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>为什么不形成单独赛道</th><th>代表性 AI 应用</th></tr></thead>
+      <tbody>
+        <tr><td>FPS</td><td>逻辑同动作冒险</td><td><a class="gl" href="https://store.steampowered.com/search/?term=The+Finals">The Finals</a>（AI TTS 配音）；<a class="gl" href="https://store.steampowered.com/search/?term=PUBG+Mobile">和平精英 AI 队友</a>（覆盖 1.1 亿玩家）</td></tr>
+        <tr><td>TPS</td><td>逻辑同动作冒险</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Arena+Breakout">暗区突围 F.A.C.U.L</a>（腾讯，自然语言指挥）</td></tr>
+        <tr><td>战术射击 / 英雄射击 / 搜打撤</td><td>逻辑同动作冒险</td><td>暂无</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4 class="minor">其他生产提效品类</h4>
+    <div class="cmp"><table>
+      <thead><tr><th>品类</th><th>为什么不形成单独赛道</th><th>代表性 AI 应用</th></tr></thead>
+      <tbody>
+        <tr><td>塔防 / 自走棋</td><td>强单局策略，AI 算最优解反破坏思考乐趣</td><td>暂无</td></tr>
+        <tr><td>载具/职业模拟</td><td>单人拟真，AI 只降生产成本</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Microsoft+Flight+Simulator">微软飞行模拟</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Gran+Turismo">GT Sophy</a>（索尼赛车 AI）</td></tr>
+        <tr><td>指向点击/密室逃脱</td><td>逻辑同解谜，未单列</td><td>暂无</td></tr>
+        <tr><td>生存恐怖 / 开放世界生存</td><td>恐怖 NPC 接 LLM 反削弱解谜满足感</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Survival+Of+Runt">Survival Of Runt</a></td></tr>
+        <tr><td>平台跳跃/竞速/体育/音乐</td><td>关卡/物理/写实/谱面，AI 只能产能帮忙</td><td>暂无</td></tr>
+        <tr><td>派对/多人合作</td><td>类别宽，AI 多作智能 NPC 或关卡生成</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Comedy+Night">Comedy Night</a>；<a class="gl" href="https://store.steampowered.com/search/?term=萌爪派对">萌爪派对</a></td></tr>
+        <tr><td>Roguelike/构筑/开放世界/Co-op/大逃杀/放置</td><td>核心产能可被 AI 替代但无别的体验维度；或强 PVP 实时对抗</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Project+Blackbox">Project Blackbox</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Quest+Machina">Quest Machina</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">1.3 值得赛道层面追踪的 AI+ 赛道 <span class="en">Tracks to Watch</span></h3>
+    <p>本框品类的 AI 影响可从生产力提效、交互形式改变、对话即玩法中一个或多个筛子切入，带来体验升格。</p>
+
+    <h4 class="minor">动作类</h4>
+    <ul>
+      <li><strong>ARPG</strong> —— 转化点是内容生成。ARPG 极度消耗内容量，暗黑系 Boss、武器多为模块化组合。未来可能出现基于《流放之路》框架、以 AI 大量生成可玩内容的产品，内容体量远超原品类规格。<em>案例：暂无成熟 AI 原生 ARPG，方向值得追踪。</em></li>
+      <li><strong>割草/无双</strong> —— 内容模块化、可生成，可 AI 快速扩充（如将《真·三国无双》框架切换背景）。优先级有限，非超级头部。</li>
+      <li><strong>银河恶魔城</strong> —— 审美品质比 ARPG 更高一档（精巧箱庭）。可行路径：模块化生成地图单元，构建可无限探索的地下城。</li>
+    </ul>
+
+    <h4 class="minor">射击类</h4>
+    <p><strong>弹幕射击</strong> —— 逻辑类似 ARPG。弹幕设计本身非大赛道，但可被 AI 快速内容生产拓展为更具可玩性、有 GaaS 化潜力的方向。</p>
+
+    <h4 class="minor">角色扮演 RPG（受 AI 影响最强烈）</h4>
+    <p>RPG 脱胎于跑团，变革沿两个方向：<strong>产能极大提升</strong>（剧情与角色塑造是核心卖点，重文本重对话形态对 LLM 友好）与<strong>机制与品类重塑</strong>（大模型推演 + RPG「决策引发链式反应」的沉浸感）。所有子品类共享此判断：</p>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>代表作（对照）</th><th>AI+ 案例</th></tr></thead>
+      <tbody>
+        <tr><td>JRPG</td><td>最终幻想、女神异闻录5</td><td><a class="gl" href="https://store.steampowered.com/search/?term=麦琪的花园">麦琪的花园</a></td></tr>
+        <tr><td>CRPG/WRPG</td><td>博德之门3、极乐迪斯科</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Engram">Engram 印格</a>（前米哈游丁盛豪）；<a class="gl" href="https://store.steampowered.com/search/?term=昭阳传">昭阳传</a>（元象/姚星，好评 89%）</td></tr>
+        <tr><td>回合制 RPG</td><td>歧路旅人、暗黑地牢</td><td><a class="gl" href="https://store.steampowered.com/search/?term=AI+Roguelite">AI Roguelite</a>（LLM 实时生成全部实体）</td></tr>
+        <tr><td>战棋/SRPG</td><td>火焰纹章、陷阵之志</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Wanderfolk">Wanderfolk</a>（NPC 持久记忆+声望+八卦网络）</td></tr>
+        <tr><td>沙盒/生活模拟 RPG</td><td>星露谷、牧场物语</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Aivilization">Aivilization</a>（Agent 托管 + 智能 NPC 动态事件）</td></tr>
+      </tbody>
+    </table></div>
+    <p>沙盒/生活模拟 RPG 的升格体现在两点：交互形式变革（内置 Agent 托管，玩家用自然语言做宏观规划）与智能 NPC 带来动态事件。</p>
+
+    <h4 class="minor">策略类（三维度升格）</h4>
+    <p>RTS、TBS、GSG、4X 可能在这波升级中本质升格：<strong>产能</strong>（喂史料无限生成时代切片）、<strong>交互</strong>（自然语言 + Agent 托管替代多级菜单，创造「统治者」体验）、<strong>推演</strong>（逻辑推理让涌现体验被极致推演）。</p>
+    <div class="insight">
+      <p><strong>关键分界：</strong>大战略、4X 引入 AI 辅助是好的（解决繁琐操作，战略仍由玩家下达）；塔防、自走棋、卡牌不需要（单局策略已足够简化，AI 介入反破坏思考乐趣）。</p>
+    </div>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>代表作（对照）</th><th>AI+ 案例</th></tr></thead>
+      <tbody>
+        <tr><td>即时战略 RTS</td><td>星际2、魔兽3、帝国时代</td><td>暂无（方向值得追踪）</td></tr>
+        <tr><td>回合制策略 TBS</td><td>文明、英雄无敌3</td><td>暂无</td></tr>
+        <tr><td>大战略 GSG</td><td>欧陆风云4、十字军之王3</td><td><a class="gl" href="https://store.steampowered.com/app/4304230/">历史模拟器：崇祯</a>（自然语言写圣旨，AI 三层推演治国；好评约 54%）</td></tr>
+        <tr><td>4X</td><td>文明、群星</td><td>暂无</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4 class="minor">模拟类（交互形式改变 + 智能 NPC）</h4>
+    <p>模拟经营/建造/自动化/生活模拟/沙盒/殖民地管理共享一个核心逻辑：<strong>玩家对大盘战略的思考仍为核心乐趣，重复与规划操作全部下放给 AI</strong>，通过自然语言让 Agent 执行。</p>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>代表作（对照）</th><th>AI+ 案例</th></tr></thead>
+      <tbody>
+        <tr><td>建造/城市经营</td><td>城市：天际线、纪元、环世界</td><td>暂无成熟案例</td></tr>
+        <tr><td>模拟经营</td><td>过山车之星、双点医院</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Talking+Coin">Talking Coin</a>（ChatGPT 驱动 NPC 经营）</td></tr>
+        <tr><td>建造与自动化</td><td>异星工厂、幸福工厂、戴森球计划</td><td>暂无</td></tr>
+        <tr><td>生活/社交模拟</td><td>模拟人生4、星露谷、动森</td><td><a class="gl" href="https://store.steampowered.com/search/?term=inZOI">inZOI 云族裔</a>（Krafton，NVIDIA ACE + AI 生成纹理/3D；好评 83%）；<a class="gl" href="https://store.steampowered.com/search/?term=Microverse+In+Box">盒中小世界</a>；<a class="gl" href="https://store.steampowered.com/search/?term=AI+People">AI People</a></td></tr>
+        <tr><td>沙盒/上帝游戏</td><td>Minecraft、围攻</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Mantella">Mantella Mod</a>（给 Skyrim/Fallout 4 近 2500 个 NPC 加 AI 对话）</td></tr>
+        <tr><td>殖民地/群体管理</td><td>环世界、缺氧、监狱建筑师</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Microverse+In+Box">盒中小世界</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Midsommar">Midsommar</a>（前 XCOM/Sims 团队）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="insight">
+      <p><strong>AI 陪伴对话的归位：</strong>Top100 名单里约 20 款 AI 陪伴/角色扮演 App（Character.AI、Talkie/星野、Replika 等）内核是「自由角色扮演对话」，归入此桶。它们是当前商业最成功的 AI 原生形态，但「是否算游戏」仍有争议。</p>
+    </div>
+
+    <h4 class="minor">冒险类（叙事 + 解谜双驱动）</h4>
+    <p><strong>叙事冒险 / 视觉小说</strong> —— 核心在剧本与角色塑造，AI 主要在产能起效。这其实是整个文娱行业的终极命题：AI 何时能取代顶级剧作家？一旦 LLM 产出品质达到一线人类剧作家水准，视觉小说将大量涌现，非游戏领域的互动短剧也是同一形态。</p>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>代表作（对照）</th><th>AI+ 案例</th></tr></thead>
+      <tbody>
+        <tr><td>叙事冒险</td><td>底特律：变人、奇异人生</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Whispers+from+the+Star">星之低语</a>（蔡浩宇/Anuttacon，全程 AI 实时语音/表情/剧情，FPT；首日好评 93–95%）；<a class="gl" href="https://store.steampowered.com/search/?term=1001+Nights">1001 Nights</a></td></tr>
+        <tr><td>视觉小说</td><td>命运石之门、逆转裁判</td><td><a class="gl" href="https://store.steampowered.com/search/?term=AI+Dungeon">AI Dungeon</a>（AI 原生鼻祖）；<a class="gl" href="https://store.steampowered.com/search/?term=AIdventure">AIdventure</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Hidden+Door">Hidden Door</a></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>解谜</strong> —— 受两个维度加强：产能提效（常规谜题让 AI 高效产出，顶级原创交互解谜仍由人完成）与对话即玩法（把「与 LLM 对话」直接设计成谜题，解法开放，可能成为全新体验）。</p>
+    <div class="cmp"><table>
+      <thead><tr><th>子品类</th><th>代表作（对照）</th><th>AI+ 案例</th></tr></thead>
+      <tbody>
+        <tr><td>解谜</td><td>传送门2、画中世界、见证者</td><td><a class="gl" href="https://store.steampowered.com/search/?term=Verbal+Verdict">Verbal Verdict</a>（AI 审讯/对话解谜）；<a class="gl" href="https://store.steampowered.com/search/?term=CLUAIDO">CLUAIDO</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Dead+Meat">Dead Meat</a>；<a class="gl" href="https://store.steampowered.com/search/?term=Vaudeville">Vaudeville</a></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>步行模拟</strong> —— 叙事冒险、视觉小说、解谜的交叉品类，AI 影响一致：产能提升 + 引入 LLM 对话交互。<em>案例：<a class="gl" href="https://store.steampowered.com/search/?term=暖星谷梦游记">暖星谷梦游记</a>。</em></p>
+
+    <h4 class="minor">生存类</h4>
+    <p><strong>生存建造</strong> —— 三个维度都可能受深远影响：产能（AI 让地形与内容生成更智能）、交互形式（Agentic 形式将采集建造下放给智能个体，玩家变管理者）、智能 NPC（不同 AI 阵营让 PVE 更多元）。<em>案例：<a class="gl" href="https://store.steampowered.com/search/?term=Survival+Of+Runt">Survival Of Runt</a>。</em></p>
+
+    <h4 class="minor">休闲/派对</h4>
+    <p><strong>休闲</strong> —— 逻辑同解谜：产能提效（需强大关卡生成认知库）；把 LLM 自然语言能力用好，可能带来全新维度的休闲品类。<em>案例：<a class="gl" href="https://astrocade.com">Astrocade</a>（李飞飞联创，AI 游戏创作平台，融资 5600 万美元）。</em></p>
+    <p><strong>社交推理</strong> —— 本质是多人间非对称信息的博弈与对话，大模型天然适合。未来可能形成「多人 vs AI」：所有玩家一起找一个 AI，AI 基于玩家信息做出更复杂的辩解操作。<em>案例：<a class="gl" href="https://store.steampowered.com/search/?term=Mentiss+Werewolf">Mentiss Werewolf</a>（与 Claude/GPT/Gemini 玩狼人杀）；<a class="gl" href="https://store.steampowered.com/search/?term=超自然行动组">超自然行动组</a>（巨人网络，AI 假人卧底，2 月 AI 对局破 2500 万场）。</em></p>
+
+    <h3 class="sub">1.4 第一部分小结 <span class="en">Summary</span></h3>
+    <div class="insight key">
+      <p><strong>其一，AI 影响的分布高度不均。</strong>强实时操作/物理判定/手眼协调的品类，AI 只能碰生产端，无一例 AI 原生；文本/对话/角色/推演密集的品类，AI 可从产能、交互、玩法三维度同时切入。</p>
+      <p><strong>其二，「是否形成单独赛道」的分界线，在于 AI 是辅助还是替代思考。</strong>长周期系统 AI 辅助操作是好的；单局策略 AI 替代思考是坏的。</p>
+      <p><strong>其三，真正跑出 AI 原生产品的集中在三个桶</strong>：冒险（叙事/视觉小说/解谜）、模拟（生活模拟 + AI 陪伴）、RPG——内核都是「文本/对话/角色」，正是 LLM 最擅长处。</p>
+    </div>
+  </section>
+
+  <!-- ================= 第二部分 ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <span class="idx">02 / ENDGAME</span>
+      <h2>第二部分　AI 时代的终局体验</h2>
+    </div>
+
+    <div class="takeaway">
+      <div class="tl">本部分核心</div>
+      <p>当 AI 利用被推到极致、经过长期演化，每个赛道群的终局形态会长成什么样——沿<em>生产力突破</em>与<em>活的世界</em>两个方向叠加，最终收敛成 AI 时代的皇冠明珠。</p>
+    </div>
+
+    <p class="lead">参照系仍是《GTA6》——它是当代皇冠明珠，不因某一项做到极致，而因把主流玩法几乎全收进一个世界。AI 时代的皇冠明珠沿两个方向叠加：<strong>生产力突破</strong>（内容不再稀缺）与<strong>活的世界</strong>（世界围绕玩家动态生长）。</p>
+
+    <h3 class="sub">2.1 终局体验推演 <span class="en">Endgame Scenarios</span></h3>
+    <p>按 1.3 的 9 个终局赛道群 + UGC 跨赛道形态逐一推演，每群拆为<strong>体验目标</strong>（终局长什么样）与<strong>前置准备</strong>（达到目标需完成什么）。</p>
+
+    <h5 class="grp">动作内容生成系（ARPG / 割草无双 / 银河恶魔城 / 弹幕射击）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>玩家玩到近乎无尽的高品质内容。以银河恶魔城为例，从有限箱庭走向「无限画布」——AI 持续生成达标内容，玩家无限探索。商业模式随之从单次 DLC 走向订阅制，因内容供给理论无限。</td></tr>
+        <tr><th>前置准备</th><td>构建深度生成器知识库（审美标杆、关卡范本、体验目标），把体验原子化，让 AI 基于原子规则持续生成——不止玩法规则或代码，而是含美术资产的全套生成。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">RPG 系（JRPG / CRPG / 回合制 / 战棋 / 沙盒生活模拟）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>一个完全可供拟真探索的超大型世界。战斗逻辑不变（仍以回合制为核心），但在 AI 产能供给下，NPC 与可探索世界近乎无限，玩家在宏大大陆上漫无边际冒险。前提：剧情、关卡、战斗均达当前优秀团队的标杆水准。</td></tr>
+        <tr><th>前置准备</th><td>① RPG 要素模块原子化；② 建立标准且高质量的剧情/角色/叙事生成逻辑与工作流（需人工定义任务、剧情方向与世界概况）；③ 原子化生成器与剧情生成逻辑结合，构建相对无限的 RPG 世界。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">策略系（RTS / TBS / 大战略 / 4X）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>玩家仍是统治者、上帝或文明代表，但交互质变——不再靠复杂菜单派任务、管资源，而像真正的统治者一样以自然语言与麾下大臣交谈。Agent 让交互摩擦无限降低：只要意图在规则内，系统即推演；甚至可脱离电脑，用手机等便携设备长时间推演。高上限与极低下限并存。</td></tr>
+        <tr><th>前置准备</th><td>① 建立相对完整的规则系统（类似 AI Agent 的 harness）——规则明确定义、上层封装，再用 AI 与规则模块建立调用映射，避免空口推理；② 游戏性之外，把自然语言与多 Agent 矩阵功能强化到极致。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">模拟经营系（建造城市 / 模拟经营 / 自动化 / 沙盒上帝 / 殖民地管理）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>与策略系相近，但侧重城市搭建与规划，一般不涉强对抗。玩家操作围绕自然语言输入 + Agent 辅助：Agent 代表建设者、农民，玩家只设大目标，系统自动拆解具体任务。</td></tr>
+        <tr><th>前置准备</th><td>与策略系一致——开发者做好系统封装，上层搭建自然语言交互与多 Agent 集群，构建与玩家协作的系统。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">生活/社交模拟系（含 AI 陪伴）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>两个分支。① <strong>角色交互平台</strong>（主流「猫箱」模式）：一个 App 浓缩大量可交互角色（如星野、Talkie），玩家按幻想与需求交互；② <strong>长期陪伴式 AI</strong>（类似《Her》）：需足量玩家真实生活数据，深度了解玩家状态，成为各种意义上的伴侣。两分支推到极致都不太像游戏，更归「互动娱乐」——满足的是社交替代或幻想满足，而非游戏逻辑。</td></tr>
+        <tr><th>前置准备</th><td>两分支都需积攒足量玩家交互数据形成飞轮，用于玩家行为建模与千人千面构建。侧重不同：猫箱模式对个人数据需求较弱，陪伴模式更强。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">叙事内容系（叙事冒险 / 视觉小说 / 步行模拟）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>核心在 AI 剧作家何时达一线人类水准。两个方向：① 平台化（类似短剧或 AI 漫剧平台，对单品品质要求较低）；② 单品极致突破（达《底特律：变人》级别）。终局变革是史无前例的内容体量与交互（类似《六人行》持续数年的长周期剧作，玩家以互动叙事实时交互）与生产效率的降维打击（每隔几月出一部上百小时的完整互动剧集）。</td></tr>
+        <tr><th>前置准备</th><td>产品团队能做的有限，大量依赖模型本身能力提升——这是 harness 无法强化的，需模型本身对剧集与事物的审美达到高度。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">解谜系</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>两个维度。① 产能完全释放（玩家面对无限可玩谜题）；② 谜题交互变革（更多基于语言模型、需与 LLM 深度交互才能解决的谜题，玩家提供「种子」，LLM 自主推演）。</td></tr>
+        <tr><th>前置准备</th><td>与内容生成器一致——开发者与玩家定义达标谜题，建立原子化模板与库，AI 据此持续生成。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">生存建造系</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>两个维度。① 动态势力交互（AI 操纵的势力与真实玩家实时动态交互）；② 智能 Agent 协作与对抗（玩家从体力劳动者变管理者，操控 Agent 集群协作，对抗转变为给 Agent 下命令）。</td></tr>
+        <tr><th>前置准备</th><td>做出有效的智能体设计，让游戏角色拥有足够 AI 行动能力，结合已有系统达成终局。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">派对/社交推理系（休闲 / 社交推理）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>将 AI 完全融进现有系统，玩家感受不到边界。两种情景：① 玩家感受不到对手是 AI；② <strong>多人与 AI 的不对称博弈</strong>（更可能走出来——高品质 PVE AI 博弈是玩家从未接触的体验）。</td></tr>
+        <tr><th>前置准备</th><td>攻克「智能 NPC」命题——让 NPC 有足够交互性，尤其在不对称博弈中。AI 承载的是更游戏化、系统化的构建，而非接近真人的仿真。例如多人对单人的审问模式，需让犯人发言有边界、与玩家形成有效对抗。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h5 class="grp">UGC 终极平台（跨赛道终局形态）</h5>
+    <div class="cmp"><table>
+      <tbody>
+        <tr><th>体验目标</th><td>业余开发者能在平台内做出与专业开发者同水准的产品。两个趋势：① 生产工具完全平权（几人小团队即可做出接近大型开发者的体验，UGC 与 PGC 不再有真正差距）；② 创作逻辑根本转变（顶部 1–2% 的开发者凭创意而非生产能力做出好产品）。</td></tr>
+        <tr><th>前置准备</th><td>核心是生产工具的颠覆式变革——若生产工具能进步到独立生产达标游戏内容，自然催生这样一个 UGC 终局平台。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">2.2 产品矩阵：Top 35 AI 游戏的分布 <span class="en">Product Matrix</span></h3>
+    <p>将《最火爆 AI 游戏 Top 100 名单》前 35 名（核心 AI 原生/深度 AI 游戏）按 AI 用法，初填到 2×2 矩阵。</p>
+
+    <div class="matrix">
+      <div class="mx-title"><span>Matrix · Top 35 分布</span><span>产能侧 ↔ 玩法侧 × 研发成本</span></div>
+      <div class="mx-grid">
+        <div class="mx-axis-y"><span class="up">3A（高研发成本）</span><span>小成本独立</span></div>
+        <!-- 左上 -->
+        <div class="mx-cell">
+          <div class="qh">左上 · 3A × 产能侧</div>
+          <div class="qt">大厂用 AI 提效 + AI 子系统</div>
+          <p>inZOI（Krafton·ACE）、逆水寒（网易伏羲）、和平精英 AI 队友（腾讯·DeepSeek）、Mecha BREAK（西山居·ACE）、MIR5（AI Boss）、超自然行动组（AI 假人卧底）</p>
+        </div>
+        <!-- 右上 -->
+        <div class="mx-cell blank">
+          <div class="qh">右上 · 3A × 玩法侧</div>
+          <div class="qt">＝ 空白</div>
+          <p>3A 级 AI 原生游戏一款都没有。大厂尚在用 AI 加固存量（左上），AI 原生都在小团队（右下）。<strong>此空白一旦被填补，即品类级机会。</strong></p>
+        </div>
+        <!-- 左下 -->
+        <div class="mx-cell blank">
+          <div class="qh">左下 · 独立 × 产能侧</div>
+          <div class="qt">＝ 几乎空白</div>
+          <p>前 35 名检索口径即「AI 是核心玩法」，故「小团队用 AI 做传统品类提效」的产品落在 Top100 二档（36–70 名）。</p>
+        </div>
+        <!-- 右下 -->
+        <div class="mx-cell hot">
+          <div class="qh">右下 · 独立 × 玩法侧</div>
+          <div class="qt">AI 原生 —— 前 35 名的绝对主体</div>
+          <p><span class="grp-t">陪伴对话（约20款）</span>：Character.AI、Talkie/星野、Replika、猫箱</p>
+          <p><span class="grp-t">叙事/文字冒险</span>：AI Dungeon、星之低语、Hidden Door</p>
+          <p><span class="grp-t">RPG</span>：AI Roguelite、昭阳传、Engram、Wanderfolk</p>
+          <p><span class="grp-t">派对/社交推理</span>：Death by AI、Suck Up!、Mentiss</p>
+          <p><span class="grp-t">解谜探案</span>：Verbal Verdict、Dead Meat、Covert Protocol</p>
+          <p><span class="grp-t">模拟/历史</span>：盒中小世界、AI People、崇祯</p>
+        </div>
+      </div>
+      <div class="mx-axis-x"><span>产能侧（AI 帮做得更快）</span><span class="right">玩法侧（AI 即玩法）</span></div>
+    </div>
+
+    <div class="insight key">
+      <p><strong>矩阵观察：</strong>前 35 名高度集中在右下（独立·玩法侧），印证「AI 原生 = 小团队 + AI 当核心玩法」。<strong>小团队的机会在右下（已验证），下一个品类级机会在右上（3A 级 AI 原生，尚待填补）。</strong></p>
+      <p><strong>世界模型 = 可能跳出矩阵的全新领域。</strong>Oasis（Decart）、Genie 2/3（DeepMind）、World Labs 不落在某格，而可能重写整个矩阵的前提——一旦成熟，将从底层改变「哪些品类值得被 AI 改造」的全部判断。目前仍高度概念化，作为长期变量单独追踪。</p>
+    </div>
+  </section>
+
+  <!-- ================= 第三部分 ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <span class="idx">03 / IDEAL TEAM</span>
+      <h2>第三部分　理想团队画像与收束</h2>
+    </div>
+
+    <div class="note"><strong>免责声明：</strong>本部分源于对有限一线团队的接触，结合行业朋友信息与公开资料的推导，大部分来自公开信息。</div>
+
+    <div class="takeaway">
+      <div class="tl">本部分核心</div>
+      <p>各品类的护城河都指向「人」。最后一个问题：<em>什么样的团队，能在这些赛道上长期胜出？</em> 我们真正想找的，是下一个时代的米哈游——在它还很早的时候。</p>
+    </div>
+
+    <h3 class="sub">3.1 基金的投资倾向 <span class="en">Positioning</span></h3>
+    <p>作为一支以 AI 互动体验为导向的基金，我们倾向接触认同「玩法/游戏本身是完整体验、AI 是其强烈加成」这一观念的团队。结合 Magic Find 创始人背景与我们最擅长的事——孵化游戏开发团队——游戏开发本质上是创造新的「交互体验」，这种体验不限于内容，也可以是交互规则（如 PVP 游戏内容属性弱，核心在交互规则）。</p>
+    <p>游戏设计/产品出身的人，关注的是如何给使用者提供持续有趣的体验。这与两类人根本不同：一是技术出身、单纯追求技术突破的人；二是互联网产品经理（抖音、美团式思路），在缺乏深度的情况下追求广度与复杂度。因此，要投出在「AI + 互动娱乐」领域可能成事的人，重点看团队是否具备「打造长期可交互体验」的能力。其思维核心是：先有清晰的体验构想与自我表达欲望，再让大模型作为强力工具去实现——而非反过来「模型很强，想办法用它」。</p>
+    <div class="insight key">
+      <p>这条路线会错过一些纯技术突破的产品，但基金终须有自己的调性。具体到团队配置，<strong>最理想的是游戏制作人/骨干为底子的团队，与丁盛豪这类大厂技术负责人做联合</strong>——《遥远行星：建造师》本身即处此状态：产品侧从体验出发，技术侧提供强赋能与系统底层设计，既有技术基石，又能向上雕琢优质体验。</p>
+    </div>
+
+    <h3 class="sub">3.2 四个团队案例卡 <span class="en">Case Studies</span></h3>
+    <p>四个案例覆盖四种创始人基因：游戏制作人/骨干、AI 研究员、游戏大厂技术负责人、媒体/内容人。</p>
+
+    <div class="teamcard">
+      <div class="tc-head">
+        <div class="tc-no">Case 01</div>
+        <div class="tc-name">遥远行星建造师</div>
+        <span class="tc-gene">游戏制作人 / 骨干</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-row"><div class="tc-k">产品与团队</div><p>AI 原生太空跑商 + 动态世界 RPG（600 个 AI NPC）；阁道科技（刘寒）与超参数科技（刘永升）两家前腾讯人合作。落 2×2 右下偏中，研发成本约 800–1500 万（20 人，2–3 年）。</p></div>
+        <div class="tc-row"><div class="tc-k">核心人物</div><p><strong>刘寒</strong>（阁道创始人/制作人）：前腾讯极光计划发行负责人（经手《隐形守护者》《我的侠客》），2024 创办阁道，首次亲自带研发。<strong>刘永升</strong>（超参数创始人/技术方）：前腾讯 AI Lab 总经理（T4），代表作围棋 AI「绝艺」、《王者荣耀》AI「绝悟」，超参数已融资数亿美元（五源/高榕/红杉）。</p></div>
+        <div class="tc-row think"><div class="tc-k">研发思路</div><p><strong>游戏性第一，AI 克制使用。</strong>核心理念「首先得是游戏，其次才是 AI」——哪怕去掉 AI 游戏依然好玩（对标《环世界》《太吾绘卷》）。AI 只用在关键交互，「不应该用 AI 这么昂贵的东西做廉价的事」。最大教训：「AI 与人平权」的理念在 2026 年的模型能力下已过时——AI 现在「把玩家按在地上摩擦」，需主动给 AI 戴枷锁、给玩家专属增益。这类团队优势是体验兜底强、克制用 AI；双刃剑是可能因克制而难以反向基于大模型能力构建全新设计。</p></div>
+      </div>
+    </div>
+
+    <div class="teamcard">
+      <div class="tc-head">
+        <div class="tc-no">Case 02</div>
+        <div class="tc-name">Character.AI</div>
+        <span class="tc-gene">AI 研究员型技术骨干</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-row"><div class="tc-k">产品与团队</div><p>全球最知名的 AI 角色扮演/对话平台（峰值 2800 万 MAU，日均 75 分钟，1800 万+ 角色）；两位 Transformer 论文共同作者创立的纯技术公司。落 2×2 右下。</p></div>
+        <div class="tc-row"><div class="tc-k">核心人物</div><p><strong>Noam Shazeer</strong>（联创/原 CEO）：Transformer 论文核心作者、MoE 先驱，Google 18 年，2021 创办，2024.08 被 Google 27 亿美元反向收购回 DeepMind，2026.06 又转投 OpenAI。<strong>Daniel De Freitas</strong>（联创）：前 Google Brain 研究工程师，主导 LaMDA/Meena，随 Shazeer 一同回归 Google。</p></div>
+        <div class="tc-row think"><div class="tc-k">研发思路</div><p><strong>纯技术极客——追求技术极致。</strong>两人因 Google 不肯发布 LaMDA 愤而出走。早期靠技术执着建立超越时代的产品力，竞品皆在其框架上迭代。但护城河被模型平权反噬：AGI 越强，创业公司越难匹敌头部大模型。两位创始人回归研究后，公司由职业经理人接管，产品趋于平庸，现存数据优势主要靠入场早。这类团队方向价值大于产品价值。同时深陷青少年安全诉讼（2024 少年自杀案→2025 FTC 调查→2026 与 Google 和解），印证「用户黏性 ≠ 商业成功 ≠ 社会可接受」。</p></div>
+      </div>
+    </div>
+
+    <div class="teamcard">
+      <div class="tc-head">
+        <div class="tc-no">Case 03</div>
+        <div class="tc-name">Engram / 丁盛豪（柚衣科技）</div>
+        <span class="tc-gene">游戏大厂技术负责人</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-row"><div class="tc-k">产品与团队</div><p>《印格》(Engram)，AI 驱动 NPC 的 CRPG（2000+ 网状剧情脉络，纯买断制）；上海柚衣科技，前米哈游「小天才」工程师丁盛豪创立，10 余人团队、做四休三。落 2×2 右下。</p></div>
+        <div class="tc-row"><div class="tc-k">核心人物</div><p><strong>丁盛豪</strong>：高中学历破格入职米哈游（2021，绰号「小天才」），主导云游戏全链路优化（让《原神》云游戏成唯一盈利方案并申请专利）；日本庆应义塾大学环境信息学（fMRI/EEG 背景）；2023.05 离职创业，动因是给蔡浩宇的 AI 提案与米哈游 AI 战略不合。融资：元气资本（掌趣科技为 LP）+ 红杉中国。团队多为米哈游前同事 + 跑团好友。</p></div>
+        <div class="tc-row think"><div class="tc-k">研发思路</div><p><strong>站在纯技术极客与游戏开发者之间的中间地带。</strong>先拆解 Storylet 叙事理论（参考《80 Days》的 ink 语言），思考「用 AI 构建会是什么样」。自研 AI 叙事引擎——以一阶谓词逻辑 + 自动化推理证明解决 Storylet 可测试性，以修改开源模型采样函数的确定性生成解决事事回应的成本（几十毫秒生成，玩家察觉不到 AI）。核心理念「AI 游戏首先得是个游戏」——隐形 AI。纯买断制覆盖算力成本，引擎计划开源，目标是「AI 叙事成为行业通用基础设施」。这类团队创造全新范式的可能性比纯技术派更大。</p></div>
+      </div>
+    </div>
+
+    <div class="teamcard">
+      <div class="tc-head">
+        <div class="tc-no">Case 04</div>
+        <div class="tc-name">Replika / Eugenia Kuyda（Luka）</div>
+        <span class="tc-gene">媒体 / 内容人出身</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-row"><div class="tc-k">产品与团队</div><p>Replika，全世界第一个主流 AI 伴侣应用（2017 上线，比 ChatGPT 早 5 年，累计用户数千万）；Luka 公司（旧金山，YC 校友），创始人 Kuyda 是前莫斯科文化记者——AI 陪伴赛道唯一非技术非游戏出身的头部创始人。落 2×2 右下（Her 式长期陪伴分支）。</p></div>
+        <div class="tc-row"><div class="tc-k">核心人物</div><p><strong>Eugenia Kuyda</strong>：莫斯科文化杂志 Afisha 主编；2015 好友 Roman Mazurenko 车祸身亡，用两人 8000 行聊天记录训练「Roman bot」数字分身；2017 基于其反响推出 Replika；2023 创办新公司 Wabi（a16z 领投 2000 万）。融资路线独特：仅 650 万 A 轮（Khosla Ventures，2017），此后不再融资，「小而稳、自给自足」，与 Character.AI、Chai 形成鲜明对照。</p></div>
+        <div class="tc-row think"><div class="tc-k">研发思路</div><p><strong>情感动机 &gt; 技术动机。</strong>不从技术或游戏逻辑建壁垒，而从人文关怀切入，侧重情感连接。起源故事（悼念亡友）奠定「用 AI 保存人类记忆与关系」的哲学基础，这与往 AGI 方向努力的大模型贴合。市面多数产品对情感关怀重视不足，这类创始人有很大优势。但商业化必然滑向擦边、擦边必然撞监管（2023 意大利禁用→2025 FTC 投诉）——这是 AI 陪伴赛道的伦理雷区。其两次创业主线「让普通人拥有过去被垄断的东西」，对判断 UGC 终极平台赛道有参考价值。</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub">3.3 关键影响因子 <span class="en">Key Factors</span></h3>
+    <p>一个团队要在 AI+游戏赛道长期胜出，以下三个因子是核心识别维度。</p>
+
+    <h4 class="minor">因子一 · 对互动娱乐本身的深刻理解</h4>
+    <p>强调团队能把 AI 当技术手段，穿透技术层看到体验本质。这里的「互动娱乐」是放宽后的定义——情感陪伴虽非狭义游戏，但也是互动娱乐。具备这个因子不必来自传统游戏研发背景，甚至可以是刚毕业一两年的学生，但需拥有<strong>产品经理思维</strong>——这种思维结构与强产品逻辑才最关键。它体现为三事合一：<strong>把 AI 当手段不当目的</strong>（先问好不好玩）、<strong>确定性系统设计能力</strong>（把 AI 约束在接口层）、<strong>规则沙盘设计</strong>（用设计思维收束 AI 发散，把不确定性变成玩法而非 bug）。刘寒（「AI 别做廉价的事」）、丁盛豪（「AI 游戏首先得是游戏」）、崇祯的追青都是正面样板。</p>
+
+    <h4 class="minor">因子二 · 垂直品类的风格化审美</h4>
+    <p>大模型演进本身会逐渐提高通用审美，因此通用、泛化的审美不构成护城河——模型越强越普及。真正的护城河是：<strong>在非公有领域拥有切中垂直品类的独特风格化审美。</strong>AI 是「六边形战士」，但在特定垂直领域，有独树一帜审美调性的团队，其产出会与通用模型的风格产生明显差异（如同为赛博朋克，有 taste 的团队与通用模型产出差异明显）。审美不只是视觉，还含玩法乐趣、世界观设定基调、角色塑造审美（如米哈游「鹿鸣」「林璃」需极高把控）。</p>
+
+    <h4 class="minor">因子三 · 玩家数据飞轮</h4>
+    <p>原有「不可复制关系数据」的定义切得太窄（只针对陪伴）。延展后：在所有 AI 产品中，自然语言输入、逻辑模块语料与玩家行为数据共同构成飞轮。积攒足量玩家数据后，不仅能更深理解玩家行为，对 AI 更独特的是：① 提高 AI 与玩家交互的深度；② 直接用于后续语料训练。它不限于陪伴——AI 与人类博弈的游戏（如 AI 狼人杀）中，AI 积攒的话术与推理逻辑本质也是数据飞轮。</p>
+
+    <div class="note"><strong>被移除的因子：</strong>混合体配置、出走大厂叙事、短板互补（太泛）；分发与病毒性设计（营销侧，不涉）；持续迭代跟上模型进化（太泛，是所有人的基础能力，不构成识别因子）。</div>
+
+    <h3 class="sub">3.4 收束 <span class="en">Close</span></h3>
+    <div class="takeaway">
+      <div class="tl">核心判据</div>
+      <p>三个因子叠加，回到那把尺——<em>如果模型强 10 倍，这个团队的价值是被放大还是被抹平？</em></p>
+    </div>
+    <ul>
+      <li>只有技术、没有游戏理解（如 Character.AI 纯技术派）——<strong style="color:var(--neg);">被抹平</strong>，因为模型平权。</li>
+      <li>只有游戏理解、没有风格化审美——<strong style="color:var(--neu);">被放大，但天花板有限</strong>，因产品调性与通用模型趋同。</li>
+      <li>三者兼备——<strong style="color:var(--pos);">被持续放大</strong>：游戏理解保下限，风格化审美保差异，数据飞轮随交互越滚越深。</li>
+    </ul>
+    <div class="verdict" style="margin-top:26px;">
+      <div class="vh">Closing · 报告收束</div>
+      <p class="vmain">我们要找的，是<em>手里攥着对互动娱乐的深刻理解、在垂直品类有独树一帜的审美、并已开始积累玩家数据飞轮</em>的团队。在一个 AI 平权的世界里，模型是所有人的杠杆，而只有这三样东西，是模型撬不走、且模型越强越值钱的。</p>
+      <p style="margin-bottom:0;">这就是我们把基金命名为 <strong>Magic Find</strong> 的原因——在乱局里，先想清楚哪里有矿，什么样的人挖得到暗金。</p>
+    </div>
+  </section>
+
+  <!-- ================= 第四部分 ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <span class="idx">04 / INFLECTION SIGNALS</span>
+      <h2>第四部分　未来五年需要关注的拐点信号</h2>
+    </div>
+
+    <div class="takeaway">
+      <div class="tl">本部分核心</div>
+      <p>前三部分建立了从「品类」到「终局」到「团队」的闭环。本部分换一个视角：不问「现在是什么」，而问<em>哪些拐点信号，会决定前三部分所有判断的有效期</em>。</p>
+    </div>
+
+    <p>下列本质是哪些因素会促成这些拐点。在拐点发生前，需持续关注线性或非线性的技术进步来预判，才能在拐点来临时有所准备。</p>
+
+    <div class="flag">
+      <div class="fh"><span class="fno">拐点 1</span> Agent 全面成熟——工作流的「轻微升级」（前置拐点）</div>
+      <p class="sig"><b>信号：</b>长程记忆、状态一致性、多智能体协调等「可靠性工程」跨过可用线，Agent 成为知识广度更广、同时具备人类思维深度与实操灵活度的「超级智能体」。</p>
+      <p class="why"><b>为什么关键：</b>这是拐点 2 之前的前置阶段。此时 Agent 替代传统工作流中的关键岗位——专做原画、3D 资产、动画特效的 Agent 协同工作，但工作流本身不变，本质是把人类员工变成「数字员工」。它决定了 AI-DM、活世界、对抗式对话何时跨过「可用」线，也决定了现有研发团队的产能何时被 Agent 大幅放大。</p>
+    </div>
+
+    <div class="flag">
+      <div class="fh"><span class="fno">拐点 2</span> 大模型纯粹生成——「颠覆式创新」（核心拐点）</div>
+      <p class="sig"><b>信号：</b>大模型（世界模型、大语言模型走动态路线，或未来其他路线）能直接生成完整的世界与游戏体验，不再依托传统引擎或工作流。判据：实时生成世界中的体验密度与质量，已能接近人工手工内容，或达相对极高百分比。</p>
+      <p class="why"><b>为什么关键：</b>大模型能力发展本身可线性外推，真正的拐点在于其在多模态生成或世界模型上的突破。到此拐点，行业生产关系发生底层变化：① <b>生产工具与生产力合一</b>——只需极少量人维护「次世代游戏引擎」，它既是工具也是直接生产力；② <b>行业人力重组与削减</b>——形成一个极少数人的群体，拥有审美、私域数据与制造体验的秘方，传统研发团队被「世界架构师与规则制定者」取代。</p>
+      <p class="why"><b>对被投团队的启示：</b>持续推动团队关注如何在大模型基础能力之上构筑完整体验，而非把对话、文本推理等模型本身能力当作体验核心。否则随多模态乃至世界模型能力提升，单纯基于文本对话的产品，其价值与壁垒会很快被解构。</p>
+    </div>
+
+    <div class="flag">
+      <div class="fh"><span class="fno">拐点 3</span> 算力成本与体验回报率的拐点</div>
+      <p class="sig"><b>信号：</b>算力成本便宜到——玩家通过以 AI 为核心的游戏所获体验，能达到传统手工游戏的体验值。</p>
+      <p class="why"><b>为什么关键：</b>这最终算的是一本 ROI 账。目前玩家在 Token 上的花费高于所获体验的密度与质量预期——花 40 元 Token 的体验，可能不如 40 元买的传统游戏。此拐点不应只看算力下降速度，而要拓展到「算力成本」与「内容体验」之间的回报率。它决定 2×2 矩阵右上角（3A · 玩法侧）何时真正成立。</p>
+    </div>
+
+    <div class="flag">
+      <div class="fh"><span class="fno">拐点 4</span> AI 内容质量达到存量游戏水准</div>
+      <p class="sig"><b>信号：</b>AI 制作的内容质量何时达到存量游戏水准，分两阶段——① <b>50 分位</b>：AI 产出游戏的平均质量击败 Steam 后 50%；② <b>强烈拐点</b>：击败 Steam 超过 80%，即 AI 平均水准进入前 20% 甚至前 10% 头部。到第二阶段，可宣告 AI 生成游戏完全取代手工制作领域。</p>
+      <p class="why"><b>为什么关键：</b>不存在「第一天就接受 AI」的玩家——玩家并非不接受 AI，而是无法接受低质量内容。当前 AI 游戏受众少，是因产出质量未达同类手工竞品水准。若线性外推 AI 能力提升速率，此拐点迟早到来，除非 AI 触碰到能力边界（见拐点 5）。</p>
+    </div>
+
+    <div class="flag risk">
+      <div class="fh"><span class="fno">拐点 5 · 下行风险</span> 大语言模型能力提高的瓶颈——泡沫拐点</div>
+      <p class="sig"><b>信号：</b>大模型对游戏研发的赋能边界何时出现停滞——类似摩尔定律失效，或 3A 游戏在视觉/内容体量/硬件无突破时的体验攀升停滞。</p>
+      <p class="why"><b>为什么关键：</b>这是下行风险拐点，对行业是泡沫出现的信号。前四个拐点都建立在「AI 能力持续线性提升」的前提上；若 LLM 能力遭遇瓶颈，AI 生成内容质量的攀升会停滞，拐点 2 与拐点 4 可能迟迟不来。我们不讨论 LLM 技术本身的瓶颈，而关注其对游戏研发赋能的边界何时停滞。<b>在停滞点出现的一年以前甚至更早，作为一家基金，就需要找到新的逻辑，避免把整个盘子全卡死在里面。</b></p>
+    </div>
+
+    <div class="divider">※ ※ ※</div>
+  </section>
+
+  <footer>
+    <div>AI 游戏行业调研报告 · v5</div>
+    <div>供给侧闭环分析 · 玩法端 → 团队端 · 版式沿用项目统一设计语言</div>
+    <div style="margin-top:10px;">
+      <span class="tag">2×2 矩阵</span><span class="tag">三个筛子</span><span class="tag">供给侧</span><span class="tag">终局体验</span><span class="tag">产品矩阵</span><span class="tag">理想团队</span><span class="tag">拐点信号</span><span class="tag">Magic Find</span>
+    </div>
+    <div style="margin-top:12px;color:var(--gold);">供内部投资决策参考 · 评估范围仅限供给侧玩法品类</div>
+  </footer>
+
+</div>
+</body>
+</html>
